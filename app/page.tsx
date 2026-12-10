@@ -8,7 +8,6 @@ import {
   getSiteConfig,
   getSkills,
 } from "@/lib/data";
-import { RetroProvider } from "@/components/retro-provider";
 import { StartScreen } from "@/components/public/start-screen";
 import { CharacterSheet } from "@/components/public/character-sheet";
 import { BackgroundSection } from "@/components/public/background-section";
@@ -67,12 +66,7 @@ export default async function HomePage() {
   }
 
   return (
-    <RetroProvider
-      bgmUrl={siteConfig.bgmUrl}
-      sfxHoverUrl={siteConfig.sfxHoverUrl}
-      sfxClickUrl={siteConfig.sfxClickUrl}
-    >
-      <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col">
         <StartScreen
           siteConfig={siteConfig}
           character={character}
@@ -95,7 +89,6 @@ export default async function HomePage() {
         </main>
 
         <ContactFooter siteConfig={siteConfig} />
-      </div>
-    </RetroProvider>
+    </div>
   );
 }

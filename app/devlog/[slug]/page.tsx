@@ -3,9 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Gamepad2, ScrollText } from "lucide-react";
-import { getDevlogBySlug, getSiteConfig } from "@/lib/data";
+import { getDevlogBySlug } from "@/lib/data";
 import { formatDate } from "@/lib/utils";
-import { RetroProvider } from "@/components/retro-provider";
 import { MarkdownView } from "@/components/markdown-view";
 
 export async function generateMetadata({
@@ -34,22 +33,14 @@ async function DevlogDetailContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [devlog, siteConfig] = await Promise.all([
-    getDevlogBySlug(slug),
-    getSiteConfig(),
-  ]);
+  const devlog = await getDevlogBySlug(slug);
 
   if (!devlog) {
     notFound();
   }
 
   return (
-    <RetroProvider
-      bgmUrl={siteConfig.bgmUrl}
-      sfxHoverUrl={siteConfig.sfxHoverUrl}
-      sfxClickUrl={siteConfig.sfxClickUrl}
-    >
-      <div className="min-h-screen bg-[#121520] pb-20">
+    <div className="min-h-screen bg-[#121520] pb-20">
         {/* Top bar */}
         <div className="border-b-4 border-[#36415E] bg-[#0D1019]">
           <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4">
@@ -106,8 +97,7 @@ async function DevlogDetailContent({
             <MarkdownView content={devlog.contentMd} />
           </div>
         </article>
-      </div>
-    </RetroProvider>
+    </div>
   );
 }
 

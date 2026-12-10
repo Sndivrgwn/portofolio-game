@@ -5,6 +5,8 @@ import {
   Space_Grotesk,
   JetBrains_Mono,
 } from "next/font/google";
+import { getSiteConfig } from "@/lib/data";
+import { RetroProvider } from "@/components/retro-provider";
 import "./globals.css";
 
 const pressStart = Press_Start_2P({
@@ -41,14 +43,24 @@ export const metadata: Metadata = {
   ),
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const siteConfig = await getSiteConfig();
+
   return (
     <html
       lang="id"
       className={`${pressStart.variable} ${silkscreen.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-[#121520] text-[#F4F4F6] antialiased selection:bg-[#FFB800] selection:text-[#121520]">
-        {children}
+        <RetroProvider
+          bgmUrl={siteConfig.bgmUrl}
+          sfxHoverUrl={siteConfig.sfxHoverUrl}
+          sfxClickUrl={siteConfig.sfxClickUrl}
+          bgmDefaultOn={siteConfig.bgmDefaultOn}
+          sfxDefaultOn={siteConfig.sfxDefaultOn}
+        >
+          {children}
+        </RetroProvider>
       </body>
     </html>
   );

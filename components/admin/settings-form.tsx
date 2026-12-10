@@ -97,6 +97,44 @@ export function SettingsForm({ config }: { config: SiteConfig }) {
             bawaan (Web Audio API).
           </p>
 
+          <div className="grid grid-cols-1 gap-3 border-2 border-[#232A3D] bg-[#121520] p-4 sm:grid-cols-2">
+            <label className="flex cursor-pointer items-start gap-2.5 font-mono text-xs text-[#F4F4F6]">
+              <input
+                type="checkbox"
+                name="bgmDefaultOn"
+                defaultChecked={config.bgmDefaultOn}
+                className="mt-0.5 h-4 w-4 accent-[#2CE8A2]"
+              />
+              <span>
+                <span className="block font-semibold text-[#2CE8A2]">
+                  Default BGM Menyala (ON)
+                </span>
+                <span className="mt-0.5 block text-[11px] text-[#98A2BD]">
+                  BGM aktif otomatis saat pengunjung masuk (jika diblokir
+                  browser, mulai di klik pertama).
+                </span>
+              </span>
+            </label>
+
+            <label className="flex cursor-pointer items-start gap-2.5 font-mono text-xs text-[#F4F4F6]">
+              <input
+                type="checkbox"
+                name="sfxDefaultOn"
+                defaultChecked={config.sfxDefaultOn}
+                className="mt-0.5 h-4 w-4 accent-[#FFB800]"
+              />
+              <span>
+                <span className="block font-semibold text-[#FFB800]">
+                  Default SFX Menyala (ON)
+                </span>
+                <span className="mt-0.5 block text-[11px] text-[#98A2BD]">
+                  Efek suara hover &amp; klik 8-bit aktif secara default di
+                  halaman publik.
+                </span>
+              </span>
+            </label>
+          </div>
+
           <MediaInput
             name="bgmUrl"
             label="Background Music (.mp3 / .ogg)"

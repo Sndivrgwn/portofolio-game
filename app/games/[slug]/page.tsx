@@ -16,10 +16,8 @@ import {
 import {
   getDevlogsByGameId,
   getGameBySlug,
-  getSiteConfig,
 } from "@/lib/data";
 import { formatDate, GAME_STATUS_META } from "@/lib/utils";
-import { RetroProvider } from "@/components/retro-provider";
 import { MarkdownView } from "@/components/markdown-view";
 import { GameMediaViewer } from "@/components/public/game-media-viewer";
 
@@ -49,10 +47,7 @@ async function GameDetailContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [game, siteConfig] = await Promise.all([
-    getGameBySlug(slug),
-    getSiteConfig(),
-  ]);
+  const game = await getGameBySlug(slug);
 
   if (!game) {
     notFound();
@@ -62,12 +57,7 @@ async function GameDetailContent({
   const statusMeta = GAME_STATUS_META[game.status];
 
   return (
-    <RetroProvider
-      bgmUrl={siteConfig.bgmUrl}
-      sfxHoverUrl={siteConfig.sfxHoverUrl}
-      sfxClickUrl={siteConfig.sfxClickUrl}
-    >
-      <div className="min-h-screen bg-[#121520] pb-20">
+    <div className="min-h-screen bg-[#121520] pb-20">
         {/* Top bar */}
         <div className="border-b-4 border-[#36415E] bg-[#0D1019]">
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
@@ -291,8 +281,7 @@ async function GameDetailContent({
             </aside>
           </div>
         </main>
-      </div>
-    </RetroProvider>
+    </div>
   );
 }
 

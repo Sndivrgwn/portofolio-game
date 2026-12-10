@@ -134,6 +134,8 @@ export const siteConfig = pgTable("site_config", {
   bgmUrl: text("bgm_url").notNull().default(""),
   sfxHoverUrl: text("sfx_hover_url").notNull().default(""),
   sfxClickUrl: text("sfx_click_url").notNull().default(""),
+  bgmDefaultOn: boolean("bgm_default_on").notNull().default(true),
+  sfxDefaultOn: boolean("sfx_default_on").notNull().default(true),
   itchUrl: text("itch_url").notNull().default(""),
   githubUrl: text("github_url").notNull().default(""),
   linkedinUrl: text("linkedin_url").notNull().default(""),

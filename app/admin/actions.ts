@@ -602,6 +602,8 @@ const siteConfigSchema = z.object({
   bgmUrl: z.string().default(""),
   sfxHoverUrl: z.string().default(""),
   sfxClickUrl: z.string().default(""),
+  bgmDefaultOn: z.boolean().default(true),
+  sfxDefaultOn: z.boolean().default(true),
   itchUrl: z.string().default(""),
   githubUrl: z.string().default(""),
   linkedinUrl: z.string().default(""),
@@ -626,6 +628,8 @@ export async function saveSiteConfigAction(
     bgmUrl: String(formData.get("bgmUrl") ?? "").trim(),
     sfxHoverUrl: String(formData.get("sfxHoverUrl") ?? "").trim(),
     sfxClickUrl: String(formData.get("sfxClickUrl") ?? "").trim(),
+    bgmDefaultOn: formData.get("bgmDefaultOn") === "on",
+    sfxDefaultOn: formData.get("sfxDefaultOn") === "on",
     itchUrl: String(formData.get("itchUrl") ?? "").trim(),
     githubUrl: String(formData.get("githubUrl") ?? "").trim(),
     linkedinUrl: String(formData.get("linkedinUrl") ?? "").trim(),
@@ -650,7 +654,7 @@ export async function saveSiteConfigAction(
       });
 
     updateTag(CACHE_TAGS.siteConfig);
-    revalidatePath("/");
+    revalidatePath("/", "layout");
     revalidatePath("/admin/settings");
     return { ok: true, message: "Konfigurasi situs berhasil disimpan!" };
   } catch (err) {

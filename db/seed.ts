@@ -25,6 +25,8 @@ async function seed() {
       startScreenHeading: "PIXEL FORGE",
       startScreenSubtitle:
         "Indie Game Developer crafting 16-bit worlds, snappy platformers, and weird gameplay prototypes.",
+      bgmDefaultOn: true,
+      sfxDefaultOn: true,
       itchUrl: "https://itch.io",
       githubUrl: "https://github.com",
       linkedinUrl: "https://linkedin.com",
