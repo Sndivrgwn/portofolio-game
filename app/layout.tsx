@@ -58,6 +58,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           sfxClickUrl={siteConfig.sfxClickUrl}
           bgmDefaultOn={siteConfig.bgmDefaultOn}
           sfxDefaultOn={siteConfig.sfxDefaultOn}
+          crtDefaultOn={siteConfig.crtDefaultOn}
         >
           {children}
         </RetroProvider>

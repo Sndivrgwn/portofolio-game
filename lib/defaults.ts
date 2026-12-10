@@ -21,6 +21,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   sfxClickUrl: "",
   bgmDefaultOn: true,
   sfxDefaultOn: true,
+  crtDefaultOn: true,
   itchUrl: "https://itch.io",
   githubUrl: "https://github.com",
   linkedinUrl: "https://linkedin.com",

@@ -27,6 +27,12 @@ const MENU_ITEMS = [
   { href: "#games", label: "PLAY / GAMES GALLERY", tag: "PLAY" },
   { href: "#devlog", label: "QUEST LOG / DEVLOG", tag: "LOGS" },
   { href: "#contact", label: "CONTACT & SOCIALS", tag: "LINK" },
+  {
+    href: "#arcade",
+    label: "BONUS STAGE // MINI PLATFORMER",
+    tag: "2D GAME",
+    highlight: true,
+  },
 ];
 
 export function StartScreen({
@@ -109,16 +115,32 @@ export function StartScreen({
                 onMouseEnter={playHover}
                 onClick={playClick}
                 className={`group pixel-btn justify-between px-3.5 py-2.5 text-left ${
-                  idx === 0 ? "border-[#FFB800]" : ""
+                  item.highlight
+                    ? "border-[#2CE8A2] sm:col-span-2"
+                    : idx === 0
+                      ? "border-[#FFB800]"
+                      : ""
                 }`}
               >
                 <span className="flex items-center gap-2 font-pixel text-[9px] sm:text-[10px]">
-                  <span className="w-3 text-[#FFB800] opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                  <span
+                    className={`w-3 opacity-0 transition-opacity duration-150 group-hover:opacity-100 ${
+                      item.highlight ? "text-[#2CE8A2]" : "text-[#FFB800]"
+                    }`}
+                  >
                     ▶
                   </span>
-                  <span>{item.label}</span>
+                  <span className={item.highlight ? "text-[#2CE8A2]" : ""}>
+                    {item.label}
+                  </span>
                 </span>
-                <span className="font-pixel-alt text-[10px] text-[#6E7A99] group-hover:text-[#FFB800]">
+                <span
+                  className={`font-pixel-alt text-[10px] ${
+                    item.highlight
+                      ? "text-[#2CE8A2]"
+                      : "text-[#6E7A99] group-hover:text-[#FFB800]"
+                  }`}
+                >
                   {item.tag}
                 </span>
               </a>

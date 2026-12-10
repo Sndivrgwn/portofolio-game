@@ -14,6 +14,7 @@ import { BackgroundSection } from "@/components/public/background-section";
 import { TrophyRoom } from "@/components/public/trophy-room";
 import { GameGallery } from "@/components/public/game-gallery";
 import { QuestLogSection } from "@/components/public/quest-log-section";
+import { PixelPlatformerSection } from "@/components/public/pixel-platformer-section";
 import { ContactFooter } from "@/components/public/contact-footer";
 import { Wrench } from "lucide-react";
 
@@ -86,6 +87,7 @@ export default async function HomePage() {
           <TrophyRoom achievements={achievements} />
           <GameGallery games={games} />
           <QuestLogSection devlogs={devlogs} />
+          <PixelPlatformerSection />
         </main>
 
         <ContactFooter siteConfig={siteConfig} />

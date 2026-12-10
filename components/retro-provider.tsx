@@ -27,7 +27,7 @@ interface RetroContextValue {
 
 const RetroContext = createContext<RetroContextValue>({
   sfxEnabled: true,
-  crtEnabled: false,
+  crtEnabled: true,
   bgmPlaying: false,
   hasBgm: false,
   toggleSfx: () => {},
@@ -73,6 +73,7 @@ interface RetroProviderProps {
   sfxClickUrl?: string;
   bgmDefaultOn?: boolean;
   sfxDefaultOn?: boolean;
+  crtDefaultOn?: boolean;
 }
 
 function RetroRouteSync({
@@ -96,6 +97,7 @@ export function RetroProvider({
   sfxClickUrl = "",
   bgmDefaultOn = true,
   sfxDefaultOn = true,
+  crtDefaultOn = true,
 }: RetroProviderProps) {
   const [routeIsAdmin, setRouteIsAdmin] = useState<boolean | null>(null);
   const isAdminRoute = routeIsAdmin !== false;
@@ -104,7 +106,10 @@ export function RetroProvider({
     forDefault: boolean;
     value: boolean;
   } | null>(null);
-  const [crtEnabled, setCrtEnabled] = useState(false);
+  const [crtOverride, setCrtOverride] = useState<{
+    forDefault: boolean;
+    value: boolean;
+  } | null>(null);
   const [bgmOverride, setBgmOverride] = useState<{
     forDefault: boolean;
     value: boolean;
@@ -114,6 +119,11 @@ export function RetroProvider({
     sfxOverride && sfxOverride.forDefault === sfxDefaultOn
       ? sfxOverride.value
       : sfxDefaultOn;
+
+  const crtEnabled =
+    crtOverride && crtOverride.forDefault === crtDefaultOn
+      ? crtOverride.value
+      : crtDefaultOn;
 
   const bgmEnabled =
     bgmOverride && bgmOverride.forDefault === bgmDefaultOn
@@ -280,8 +290,8 @@ export function RetroProvider({
   }, [sfxEnabled, sfxDefaultOn, getAudioCtx]);
 
   const toggleCrt = useCallback(() => {
-    setCrtEnabled((prev) => !prev);
-  }, []);
+    setCrtOverride({ forDefault: crtDefaultOn, value: !crtEnabled });
+  }, [crtDefaultOn, crtEnabled]);
 
   const toggleBgm = useCallback(() => {
     if (!bgmUrl) return;

@@ -369,7 +369,7 @@ body {
   animation: pixel-squish 1.1s steps(2, end) infinite;
 }
 
-/* Optional CRT Scanlines Overlay (default OFF) */
+/* CRT Scanlines Overlay (default ON, configurable in admin settings) */
 .crt-scanlines::after {
   content: "";
   position: fixed;

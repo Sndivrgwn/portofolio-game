@@ -87,17 +87,18 @@ export function SettingsForm({ config }: { config: SiteConfig }) {
           </div>
         </section>
 
-        {/* Retro Audio */}
+        {/* Retro Audio & Display */}
         <section className="space-y-4 border-2 border-[#36415E] bg-[#1A1F2E] p-5">
           <h2 className="border-b-2 border-[#232A3D] pb-2 font-pixel text-xs text-[#2CE8A2]">
-            RETRO AUDIO (OPSIONAL)
+            RETRO AUDIO &amp; DISPLAY (OPSIONAL)
           </h2>
           <p className="font-mono text-xs text-[#98A2BD]">
-            Jika dikosongkan, tombol SFX akan menggunakan suara synth 8-bit
+            Atur default BGM, SFX, dan efek layar CRT di halaman publik. Jika
+            audio dikosongkan, tombol SFX akan menggunakan suara synth 8-bit
             bawaan (Web Audio API).
           </p>
 
-          <div className="grid grid-cols-1 gap-3 border-2 border-[#232A3D] bg-[#121520] p-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 border-2 border-[#232A3D] bg-[#121520] p-4 sm:grid-cols-3">
             <label className="flex cursor-pointer items-start gap-2.5 font-mono text-xs text-[#F4F4F6]">
               <input
                 type="checkbox"
@@ -130,6 +131,24 @@ export function SettingsForm({ config }: { config: SiteConfig }) {
                 <span className="mt-0.5 block text-[11px] text-[#98A2BD]">
                   Efek suara hover &amp; klik 8-bit aktif secara default di
                   halaman publik.
+                </span>
+              </span>
+            </label>
+
+            <label className="flex cursor-pointer items-start gap-2.5 font-mono text-xs text-[#F4F4F6]">
+              <input
+                type="checkbox"
+                name="crtDefaultOn"
+                defaultChecked={config.crtDefaultOn}
+                className="mt-0.5 h-4 w-4 accent-[#2CE8A2]"
+              />
+              <span>
+                <span className="block font-semibold text-[#2CE8A2]">
+                  Default CRT Menyala (ON)
+                </span>
+                <span className="mt-0.5 block text-[11px] text-[#98A2BD]">
+                  Efek scanline monitor CRT retro aktif secara default di
+                  halaman publik (pengunjung tetap bisa mematikan).
                 </span>
               </span>
             </label>

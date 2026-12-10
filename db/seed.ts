@@ -27,6 +27,7 @@ async function seed() {
         "Indie Game Developer crafting 16-bit worlds, snappy platformers, and weird gameplay prototypes.",
       bgmDefaultOn: true,
       sfxDefaultOn: true,
+      crtDefaultOn: true,
       itchUrl: "https://itch.io",
       githubUrl: "https://github.com",
       linkedinUrl: "https://linkedin.com",
